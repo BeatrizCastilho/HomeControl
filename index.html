@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SENAI | Home Control</title>
+    <link rel="stylesheet" href="index.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/paho-mqtt/1.0.1/mqttws31.min.js"></script>
+    <script src="index.js" defer></script>
+</head>
+<body>
+
+<div id="status-toast" class="status-toast">Sistema Online</div>
+
+<div class="senai-logo">
+    <img src="https://logodownload.org/wp-content/uploads/2019/08/senai-logo.png" alt="Logo SENAI">
+</div>
+
+<header>
+    <h1>Smart Home</h1>
+    <p>Sistema de Gerenciamento IoT</p>
+</header>
+
+<main>
+    <div class="controles-gerais">
+        <h3>Controles Especiais</h3>
+        <div class="grupo-botoes">
+            <button class="btn-geral ligar-tudo" onclick="ligarTodasLampadas()">ACENDER TUDO</button>
+            <button class="btn-geral desligar-tudo" onclick="desligarTodasLampadas()">APAGAR TUDO</button>
+            <button class="btn-geral modo-festa" onclick="piscarTodasLampadas()">ALARME</button>
+            <button class="btn-geral desligar-tudo" onclick="pararPiscarLampadas()">DESATIVAR</button>
+        </div>
+    </div>
+
+    <div class="painel-controle">
+        <div class="card-comodo">
+            <h2>Sala</h2>
+            <div class="lampada" id="lp-sala">💡</div>
+            <div class="controles">
+                <button onclick="ligarLampadaSala()">LIGAR</button>
+                <button class="off" onclick="desligarLampadaSala()">DESLIGAR</button>
+            </div>
+        </div>
+
+        <div class="card-comodo">
+            <h2>Cozinha</h2>
+            <div class="lampada" id="lp-cozinha">💡</div>
+            <div class="controles">
+                <button onclick="ligarLampadaCozinha()">LIGAR</button>
+                <button class="off" onclick="desligarLampadaCozinha()">DESLIGAR</button>
+            </div>
+        </div>
+
+        <div class="card-comodo">
+            <h2>Quarto 1</h2>
+            <div class="lampada" id="lp-quarto1">💡</div>
+            <div class="controles">
+                <button onclick="ligarLampadaQuarto1()">LIGAR</button>
+                <button class="off" onclick="desligarLampadaQuarto1()">DESLIGAR</button>
+            </div>
+        </div>
+
+        <div class="card-comodo">
+            <h2>Quarto 2</h2>
+            <div class="lampada" id="lp-quarto2">💡</div>
+            <div class="controles">
+                <button onclick="ligarLampadaQuarto2()">LIGAR</button>
+                <button class="off" onclick="desligarLampadaQuarto2()">DESLIGAR</button>
+            </div>
+        </div>
+    </div>
+</main>
+
+<audio id="sirene" src="som_alarme.mp3" preload="auto"></audio>
+
+</body>
+</html>

@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@300;500;700&display=swap');
+
+:root {
+    --azul-marinho: #001A33;
+    --dourado: #FFD700;
+    --fundo: #F8F5F0;
+    --glass: rgba(255,255,255,0.6);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: 'Inter', sans-serif;
+    background: radial-gradient(circle at center, rgba(255,215,0,0.15), var(--fundo));
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    min-height: 100vh;
+    transition: 0.8s ease;
+}
+
+body.light-intensity-1 { background: radial-gradient(circle, rgba(255,215,0,0.2), var(--fundo)); }
+body.light-intensity-2 { background: radial-gradient(circle, rgba(255,215,0,0.35), var(--fundo)); }
+body.light-intensity-3 { background: radial-gradient(circle, rgba(255,215,0,0.5), var(--fundo)); }
+body.light-intensity-4 { background: radial-gradient(circle, rgba(255,215,0,0.7), var(--fundo)); }
+
+.status-toast {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-100px);
+    background: #28a745;
+    color: white;
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-weight: bold;
+    z-index: 9999;
+    transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.status-toast.show { transform: translateX(-50%) translateY(0); }
+
+.senai-logo { width: 100%; display: flex; justify-content: center; margin-bottom: 10px; }
+.senai-logo img { width: 120px; height: auto; }
+
+header { text-align: center; width: 100%; }
+h1 { font-family: 'Cinzel', serif; font-size: clamp(2rem, 8vw, 3.5rem); color: var(--azul-marinho); margin: 10px 0; }
+
+.controles-gerais { margin: 30px 0; width: 100%; text-align: center; }
+.grupo-botoes { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+
+.btn-geral {
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+    text-transform: uppercase;
+    min-width: 160px;
+}
+
+.ligar-tudo { background: var(--dourado); color: var(--azul-marinho); }
+.desligar-tudo { background: var(--azul-marinho); color: white; }
+.modo-festa { background: linear-gradient(135deg, #ff0000, #c92424); color: white; }
+
+.btn-geral:hover { transform: scale(1.05); filter: brightness(1.1); }
+
+.painel-controle {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    width: 100%;
+    max-width: 1100px;
+    justify-content: center;
+}
+
+.card-comodo {
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+.lampada { font-size: 60px; margin: 20px 0; opacity: 0.3; transition: 0.4s; }
+.lampada.acesa { opacity: 1; text-shadow: 0 0 30px var(--dourado); transform: scale(1.1); }
+
+.controles button { padding: 10px 20px; border-radius: 20px; border: none; background: var(--azul-marinho); color: white; cursor: pointer; margin: 5px; }
+.controles button.off { background: #888; }
+
+@media (max-width: 600px) {
+    .painel-controle { grid-template-columns: 1fr; }
+    .btn-geral { width: 90%; }
+}
